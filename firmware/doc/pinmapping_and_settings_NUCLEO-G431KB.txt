@@ -1,0 +1,107 @@
+TIMER1 : Treiber für QX_DRV_IN>: komplementäre Signale für den Treiberbaustein FAN3268 (1 Treiber IC pro Halbbrücke)
+
+PA8:  TIM1_CH1:   Q2_DRV_IN
+PA11: TIM1_CH1N:  Q1_DRV_IN
+
+PA9:  TIM1_CH2:	  Q4_DRV_IN
+PA12: TIM1_CH2N:  Q3_DRV_IN
+
+
+
+TIM1 Mode and Configuration
+-> Clock Source: internal clock
+-> Channel1: PWM Generation CH1 CH1N
+-> Channel2: PWM Generation CH2 CH2N
+
+RM:29.3.13 PWM mode
+frequency determined by value of the TIMx_ARR register, duty cycle determined by the value of the TIMx_CCRx register.
+
+TIMx_CCRx
+	CCR1 = 16500
+
+
+
+PWM mode
+OCxM bits in TIMx_CCMRx
+	-> 0110 PWM mode1 (pwm mode bestimmt wann die flags gesetzt werden)
+	-> 0111 PWM mode2
+	
+center-aligned PWM:
+TIMx_CR1 register
+CMS bits CMS[1:0]: 01: center-aligned mode 1
+	-> Output compare interrupt flags of channels configured in output (CCxS = 00 in TIMx_CCMRx register) are set only when the counter is counting down.
+
+	
+(verwenden wir nicht)
+RM: 29.3.14 Asymmetric PWM mode
+	-> 1110 Asymmetric PWM mode1
+	-> 1111 Asymmetric PWM mode2
+	
+tim_oc1refc (or tim_oc2refc) is controlled by TIMx_CCR1 and TIMx_CCR2
+	
+RM 29.3.17 Complementary outputs and dead-time insertion
+The polarity of the outputs (main output tim_ocx or complementary tim_ocxn) can be
+selected independently for each output. This is done by writing to the CCxP and CCxNP bits
+in the TIMx_CCER register.
+The complementary signals tim_ocx and tim_ocxn are activated by a combination of several
+control bits: the CCxE and CCxNE bits in the TIMx_CCER register and the MOE, OISx,
+OISxN, OSSI, and OSSR bits in the TIMx_BDTR and TIMx_CR2 registers
+
+Dead-time insertion is enabled by setting both CCxE and CCxNE bits
+There is one 10-bit dead-time generator for each channel. From a
+reference waveform tim_ocxref, it generates two outputs tim_ocx and tim_ocxn
+
+RM 29.6.11: TIMx capture/compare enable register (TIMx_CCER)(x = 1, 8, 20)
+TIM1->CCER
+CC1NP = 0 -> tim_oc1n active high
+
+
+29.6.20 TIMx break and dead-time register (TIMx_BDTR)(x = 1, 8, 20)
+DTG[7:0]: Dead-time generator setup
+
+
+
+RM 29.6.1 TIMx control register 1 (TIMx_CR1)
+	-> CMS[1:0]: 11: Center-aligned mode 3
+	
+	-> CEN: Counter enable
+
+
+Default Clock: 170MHz (max)
+-> TIM1 is on APB2
+10kHz PWM Frequenz: 170MHz/(PSC+1) / 10kHz = 17000 cycles
+	-> PSC = 0
+	-> TIM1_ARR = 17000
+	
+Counter mode: 
+
+
+
+----------------------
+
+
+
+
+
+TIMER3:  Treiber für QX_BJT_PP_IN (nicht-komplementär)
+Push-Pull : sind an sich schon invertierend.
+Zusätzlich: Hier dürfen Q1/Q2 NICHT komplementär angesteuert werden (siehe Schaltplan kommentar) weil dabei entweder beide ein oder beide aus wären.
+die QX_BJT_PP_IN signale müssen zB. sein: Q1/Q2 muss zB 1/1 sein für Q1 ein /Q2 off oder 0/0 für Q1 off/ Q2 on
+
+PA6: Q2_BJT_PP_IN
+PA4: Q1_BJT_PP_IN
+PB0: Q4_BJT_PP_IN
+PB7: Q3_BJT_PP_IN
+
+
+
+
+---------------------
+
+TIMER 8 : Treiber für QX_BJT_IN (nicht-komplementär)
+
+PB6: Q2_BJT_IN
+PA7: Q1_BJT_IN
+PB8/PB3 (siehe schaltplan kommentar): Q4_BJT_IN
+PB4: Q3_BJT_IN
+

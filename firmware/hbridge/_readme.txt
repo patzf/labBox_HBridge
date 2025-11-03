@@ -1,0 +1,1 @@
+Tested with STM32CubeIDE V1.19

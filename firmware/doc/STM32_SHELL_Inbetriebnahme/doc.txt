@@ -1,0 +1,41 @@
+Tutorial:
+https://nefastor.com/microcontrollers/stm32/libraries/stm-shell/
+
+Demo File aus Tutorial zum Einhängen von Commands
+https://github.com/Nefastor-Online/STM_Shell_Demo
+
+---
+
+->Mittels git das STM_Shell Projekt auschecken nach 
+"la_Hbridge\firmware2\STM_Shell"
+
+Das eigene Cube Projekt inkludiert nur die sourcen als "externer folder"
+(-> Einfacher für sus weil das auschecken des zweiten repos mittels --recursive entfällt, ggf auf recursive anpassen ))
+
+Step1:
+STM32Cube Projekt ->  Rechtsklick -> New ->  Folder (not source folder) -> Advanced  -> Link to alternate location (Linked folder)
+"la_Hbridge\firmware2\STM_Shell"
+-> siehe screen1 (Achtung:wurde angepasst, screen1_neu)
+
+Step2
+Right-click the project → Properties -> C/C++ General → Paths and Symbols → Source Location
+Click Add Folder... (select a folder from worksapce) -> STM_Shell
+-> siehe screen2
+
+Step3: pfad auch als include path includieren, sonst wird shell.h nicht gefunden
+Right-click the project → Properties -> C/C++ General → Paths and Symbols → Includes
+Add -> "is a workspace path" anhakerln, -> klick auf WOrkspace -> hbridge ->STM_Shell -> Inc
+-> siehe scree3
+---
+
+Step4:
+-> 0 Errors, 0 Warnings =)
+
+
+
+
+
+
+
+
+

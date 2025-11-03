@@ -1,0 +1,1 @@
+the libusb-1.0.dll comes from libusb-1.0.29 zip downloaded from https://github.com/libusb/libusb/releases/tag/v1.0.29
