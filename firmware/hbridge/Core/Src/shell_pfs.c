@@ -30,7 +30,8 @@
 
 #include "shell.h"
 
-#include "main.h"	// For the HAL
+#include "main.h"	   // For the HAL
+#include "gitcommit.h" //to get version string of last commit
 
 #include <stdio.h>
 #include <string.h>	// For strlen
@@ -293,7 +294,7 @@ t_shell_block_entry level_1_block[] =
 // Its first entry's label will always appear at the start of the prompt and should be the device's name
 t_shell_block_entry root_block[] =
 {
-		{"hBridge", BLOCK_LEN 5, 0},	// Title block. Root, so no parent block. No function. Function pointer replaced by command count in the block
+		{GIT_INFO_PRESENT, BLOCK_LEN 5, 0},	// Title block. Root, so no parent block. No function. Function pointer replaced by command count in the block
 		//{"sm1 - submenu example", 0, CMD_BLOCK level_1_block},	// Example of submenu declaration
 		//{"led - toggles the blue LED", command_led_toggle, 0},
 		//{"flash N - flash the LED 'N' times", command_flash, 0},

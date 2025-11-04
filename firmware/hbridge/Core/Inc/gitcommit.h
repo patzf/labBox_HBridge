@@ -1,0 +1,1 @@
+#define GIT_INFO_PRESENT "185070d"
